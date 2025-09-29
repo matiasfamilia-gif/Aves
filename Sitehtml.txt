@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="undefined">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aves de Portugal | Portal da Avifauna Lusitana</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <style>
+        .undefined {
+            --color-primary: #4F772D;
+            --color-secondary: #90A955;
+            --color-dark: #132A13;
+            --color-light: #ECF39E;
+        }
+        .dark .undefined {
+            --color-primary: #90A955;
+            --color-secondary: #4F772D;
+            --color-dark: #ECF39E;
+            --color-light: #132A13;
+        }
+        .bird-card:hover .bird-image {
+            transform: scale(1.05);
+        }
+        #map {
+            height: 400px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-undefined-50 dark:bg-undefined-900 transition-colors duration-300">
+    <!-- Navbar -->
+    <nav class="bg-undefined-500 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i data-feather="feather" class="w-8 h-8"></i>
+                <span class="text-xl font-bold">Aves de Portugal</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-undefined-200">Início</a>
+                <a href="#explorar" class="hover:text-undefined-200">Explorar</a>
+                <a href="#galeria" class="hover:text-undefined-200">Galeria</a>
+                <a href="#sobre" class="hover:text-undefined-200">Sobre</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-undefined-600">
+                    <i data-feather="moon" class="hidden"></i>
+                    <i data-feather="sun" class="hidden"></i>
+                </button>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="p-2">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-undefined-600 px-4 py-2">
+            <a href="#" class="block py-2 hover:text-undefined-200">Início</a>
+            <a href="#explorar" class="block py-2 hover:text-undefined-200">Explorar</a>
+            <a href="#galeria" class="block py-2 hover:text-undefined-200">Galeria</a>
+            <a href="#sobre" class="block py-2 hover:text-undefined-200">Sobre</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="vanta-bg" class="relative overflow-hidden text-white py-20">
+        <div class="absolute inset-0 bg-black opacity-40"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Descubra a Riqueza das Aves Portuguesas</h1>
+            <p class="text-xl md:text-2xl mb-8">Explore a diversidade da avifauna lusitana através de imagens ultra-realistas e informações detalhadas</p>
+            <div class="max-w-md mx-auto relative">
+                <input type="text" placeholder="Pesquisar aves..." class="w-full py-3 px-4 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-undefined-500">
+                <button class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-undefined-500 text-white p-2 rounded-full">
+                    <i data-feather="search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories Section -->
+    <section id="explorar" class="py-12 bg-undefined-100 dark:bg-undefined-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-undefined-800 dark:text-undefined-100">Explore por Categorias</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Category Cards -->
+                <div class="bg-white dark:bg-undefined-700 rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/nature/640x360/1" alt="Aves de Rapina" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2 text-undefined-800 dark:text-undefined-100">Aves de Rapina</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Águias, falcões e outras aves predadoras</p>
+                        <a href="#" class="inline-block mt-4 text-undefined-500 hover:text-undefined-600 dark:hover:text-undefined-400 font-medium">Ver espécies →</a>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-undefined-700 rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/nature/640x360/2" alt="Aves Aquáticas" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2 text-undefined-800 dark:text-undefined-100">Aves Aquáticas</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Patos, garças e outras aves de zonas húmidas</p>
+                        <a href="#" class="inline-block mt-4 text-undefined-500 hover:text-undefined-600 dark:hover:text-undefined-400 font-medium">Ver espécies →</a>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-undefined-700 rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/nature/640x360/3" alt="Pássaros Canoros" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2 text-undefined-800 dark:text-undefined-100">Pássaros Canoros</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Aves com cantos melodiosos e coloridos</p>
+                        <a href="#" class="inline-block mt-4 text-undefined-500 hover:text-undefined-600 dark:hover:text-undefined-400 font-medium">Ver espécies →</a>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-undefined-700 rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/nature/640x360/4" alt="Aves Marinhas" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2 text-undefined-800 dark:text-undefined-100">Aves Marinhas</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Gaivotas, cagarras e outras aves costeiras</p>
+                        <a href="#" class="inline-block mt-4 text-undefined-500 hover:text-undefined-600 dark:hover:text-undefined-400 font-medium">Ver espécies →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Birds Section -->
+    <section class="py-12 bg-white dark:bg-undefined-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-undefined-800 dark:text-undefined-100">Espécies em Destaque</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Bird Card 1 -->
+                <div class="bird-card bg-undefined-50 dark:bg-undefined-800 rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:shadow-2xl">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="http://static.photos/nature/640x360/5" alt="Pisco-de-peito-ruivo" class="bird-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <h3 class="text-xl font-bold text-white">Pisco-de-peito-ruivo</h3>
+                            <p class="text-gray-200 italic">Erithacus rubecula</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">O pisco-de-peito-ruivo é uma das aves mais conhecidas e amadas em Portugal, com o seu peito cor de laranja característico.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="#" class="text-undefined-500 hover:text-undefined-600 dark:hover:text-undefined-400 font-medium">Saber mais</a>
+                            <button class="text-gray-500 hover:text-undefined-500">
+                                <i data-feather="map-pin"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bird Card 2 -->
+                <div class="bird-card bg-undefined-50 dark:bg-undefined-800 rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:shadow-2xl">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="http://static.photos/nature/640x360/6" alt="Águia-de-Bonelli" class="bird-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <h3 class="text-xl font-bold text-white">Águia-de-Bonelli</h3>
+                            <p class="text-gray-200 italic">Aquila fasciata</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">Esta imponente ave de rapina pode ser encontrada em zonas rochosas de Portugal, sendo uma das espécies mais ameaçadas.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="#" class="text-undefined-500 hover:text-undefined-600 dark:hover:text-undefined-400 font-medium">Saber mais</a>
+                            <button class="text-gray-500 hover:text-undefined-500">
+                                <i data-feather="map-pin"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bird Card 3 -->
+                <div class="bird-card bg-undefined-50 dark:bg-undefined-800 rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:shadow-2xl">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="http://static.photos/nature/640x360/7" alt="Flamingo" class="bird-image w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <h3 class="text-xl font-bold text-white">Flamingo</h3>
+                            <p class="text-gray-200 italic">Phoenicopterus roseus</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">Os impressionantes flamingos podem ser observados em zonas húmidas como o Estuário do Tejo, especialmente no inverno.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="#" class="text-undefined-500 hover:text-undefined-600 dark:hover:text-undefined-400 font-medium">Saber mais</a>
+                            <button class="text-gray-500 hover:text-undefined-500">
+                                <i data-feather="map-pin"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <a href="#" class="inline-block px-6 py-3 bg-undefined-500 text-white rounded-full hover:bg-undefined-600 transition-colors duration-300">
+                    Ver todas as espécies
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section class="py-12 bg-undefined-100 dark:bg-undefined-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-undefined-800 dark:text-undefined-100">Distribuição Geográfica</h2>
+            <p class="text-center max-w-2xl mx-auto mb-12 text-gray-700 dark:text-gray-300">
+                Explore no mapa abaixo as regiões de Portugal onde pode encontrar diferentes espécies de aves. Clique nos marcadores para mais informações.
+            </p>
+            
+            <div class="bg-white dark:bg-undefined-700 rounded-xl shadow-lg p-4">
+                <div id="map" class="rounded-lg overflow-hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="py-12 bg-white dark:bg-undefined-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-undefined-800 dark:text-undefined-100">Galeria de Imagens</h2>
+            <p class="text-center max-w-2xl mx-auto mb-12 text-gray-700 dark:text-gray-300">
+                Explore nossa coleção de fotografias de alta qualidade das aves de Portugal. Clique em qualquer imagem para ampliar.
+            </p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Gallery Items -->
+                <div class="gallery-item cursor-pointer">
+                    <img src="http://static.photos/nature/320x240/8" alt="Ave 1" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition-opacity duration-300">
+                </div>
+                <div class="gallery-item cursor-pointer">
+                    <img src="http://static.photos/nature/320x240/9" alt="Ave 2" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition-opacity duration-300">
+                </div>
+                <div class="gallery-item cursor-pointer">
+                    <img src="http://static.photos/nature/320x240/10" alt="Ave 3" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition-opacity duration-300">
+                </div>
+                <div class="gallery-item cursor-pointer">
+                    <img src="http://static.photos/nature/320x240/11" alt="Ave 4" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition-opacity duration-300">
+                </div>
+                <div class="gallery-item cursor-pointer">
+                    <img src="http://static.photos/nature/320x240/12" alt="Ave 5" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition-opacity duration-300">
+                </div>
+                <div class="gallery-item cursor-pointer">
+                    <img src="http://static.photos/nature/320x240/13" alt="Ave 6" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition-opacity duration-300">
+                </div>
+                <div class="gallery-item cursor-pointer">
+                    <img src="http://static.photos/nature/320x240/14" alt="Ave 7" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition-opacity duration-300">
+                </div>
+                <div class="gallery-item cursor-pointer">
+                    <img src="http://static.photos/nature/320x240/15" alt="Ave 8" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition-opacity duration-300">
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <a href="#" class="inline-block px-6 py-3 border border-undefined-500 text-undefined-500 rounded-full hover:bg-undefined-500 hover:text-white transition-colors duration-300">
+                    Ver galeria completa
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-12 bg-undefined-100 dark:bg-undefined-800">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-8 lg:mb-0 lg:pr-12">
+                    <h2 class="text-3xl font-bold mb-6 text-undefined-800 dark:text-undefined-100">Sobre o Projeto</h2>
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">
+                        O "Aves de Portugal" é um projeto dedicado à divulgação e conservação da rica avifauna portuguesa. Nosso objetivo é proporcionar uma experiência educativa e visualmente impressionante para todos os amantes da natureza.
+                    </p>
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">
+                        Trabalhamos em parceria com ornitólogos, fotógrafos de natureza e organizações de conservação para trazer informações precisas e imagens de alta qualidade.
+                    </p>
+                    <p class="text-gray-700 dark:text-gray-300">
+                        Acreditamos que conhecer é o primeiro passo para preservar. Ao mostrar a beleza das aves portuguesas, esperamos inspirar mais pessoas a se envolverem na sua proteção.
+                    </p>
+                </div>
+                <div class="lg:w-1/2">
+                    <div class="bg-white dark:bg-undefined-700 p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-undefined-800 dark:text-undefined-100">Estatísticas Interessantes</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="text-undefined-500 mr-2 mt-1"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Mais de 300 espécies de aves registradas em Portugal</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="text-undefined-500 mr-2 mt-1"></i>
+                                <span class="text-gray-700 dark:text-gray-300">50 espécies endémicas ou com distribuição restrita</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="text-undefined-500 mr-2 mt-1"></i>
+                                <span class="text-gray-700 dark:text-gray-300">15 espécies globalmente ameaçadas</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="text-undefined-500 mr-2 mt-1"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Mais de 50 Zonas de Proteção Especial para Aves</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-12 bg-undefined-500 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Receba Novidades</h2>
+            <p class="max-w-2xl mx-auto mb-8">
+                Subscreva a nossa newsletter para receber atualizações sobre novas espécies adicionadas, eventos de observação de aves e dicas de conservação.
+            </p>
+            <div class="max-w-md mx-auto flex">
+                <input type="email" placeholder="O seu email" class="flex-grow py-3 px-4 rounded-l-full text-gray-800 focus:outline-none">
+                <button class="bg-undefined-700 py-3 px-6 rounded-r-full hover:bg-undefined-800 transition-colors duration-300">
+                    Subscrever
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-undefined-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-feather="feather" class="w-6 h-6"></i>
+                        <span class="text-xl font-bold">Aves de Portugal</span>
+                    </div>
+                    <p class="max-w-xs text-gray-300">
+                        O portal definitivo para explorar e aprender sobre a avifauna portuguesa.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Explorar</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-300 hover:text-white">Espécies</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-white">Galeria</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-white">Mapas</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-white">Estatísticas</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Recursos</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-300 hover:text-white">Guia de Identificação</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-white">Épocas de Observação</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-white">Locais Recomendados</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-white">Conservação</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Contactos</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-300 hover:text-white">Sobre Nós</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-white">Colaborar</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-white">Reportar Erros</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-white">Redes Sociais</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-undefined-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">
+                    © 2023 Aves de Portugal. Todos os direitos reservados.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i data-feather="facebook"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i data-feather="twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i data-feather="instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i data-feather="youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for image gallery -->
+    <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full">
+            <button id="close-modal" class="absolute -top-10 right-0 text-white hover:text-undefined-300">
+                <i data-feather="x" class="w-8 h-8"></i>
+            </button>
+            <img id="modal-image" src="" alt="" class="w-full max-h-screen object-contain">
+            <div id="image-caption" class="text-white text-center mt-4"></div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const moonIcon = themeToggle.querySelector('feather-moon');
+        const sunIcon = themeToggle.querySelector('feather-sun');
+        
+        // Check for saved theme preference or use system preference
+        const savedTheme = localStorage.getItem('theme') || 
+                         (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.classList.add(savedTheme);
+        updateThemeIcon(savedTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.classList.remove(currentTheme);
+            document.documentElement.classList.add(newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+            
+            // Reinitialize Vanta.js with new theme
+            initVanta();
+        });
+        
+        function updateThemeIcon(theme) {
+            const icons = themeToggle.querySelectorAll('i');
+            icons.forEach(icon => icon.classList.add('hidden'));
+            
+            if (theme === 'dark') {
+                themeToggle.querySelector('feather-sun').classList.remove('hidden');
+            } else {
+                themeToggle.querySelector('feather-moon').classList.remove('hidden');
+            }
+        }
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                feather.replace();
+            } else {
+                icon.setAttribute('data-feather', 'x');
+                feather.replace();
+            }
+        });
+        
+        // Initialize Vanta.js background
+        let vantaEffect;
+        function initVanta() {
+            if (vantaEffect) vantaEffect.destroy();
+            
+            const isDark = document.documentElement.classList.contains('dark');
+            const vantaBg = document.getElementById('vanta-bg');
+            
+            vantaEffect = VANTA.GLOBE({
+                el: vantaBg,
+                mouseControls: true,
+                touchControls: true,
+                gyroControls: false,
+                minHeight: 200.00,
+                minWidth: 200.00,
+                scale: 1.00,
+                scaleMobile: 1.00,
+                color: isDark ? 0x90a955 : 0x4f772d,
+                backgroundColor: isDark ? 0x132a13 : 0xecf39e,
+                size: 0.8
+            });
+        }
+        
+        // Initialize map (Leaflet.js would be used here)
+        function initMap() {
+            // In a real implementation, we would use Leaflet.js or Google Maps API
+            console.log("Map would be initialized here");
+        }
+        
+        // Image gallery modal
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const modal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-image');
+        const captionText = document.getElementById('image-caption');
+        const closeModal = document.getElementById('close-modal');
+        
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                modalImg.src = img.src;
+                captionText.textContent = img.alt;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        closeModal.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        });
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initVanta();
+            initMap();
+        });
+    </script>
+</body>
+</html>
